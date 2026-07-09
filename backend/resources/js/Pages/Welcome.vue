@@ -16,9 +16,15 @@ const mobileMenuOpen = ref(false)
 
 const handleScroll = () => {
   scrolled.value = window.scrollY > 20
+  const els = document.querySelectorAll('.parallax-float')
+  const sy = window.scrollY
+  els.forEach(el => {
+    const speed = parseFloat(el.dataset.speed || 0.1)
+    el.style.transform = `translateY(${sy * speed}px)`
+  })
 }
 
-onMounted(() => window.addEventListener('scroll', handleScroll))
+onMounted(() => window.addEventListener('scroll', handleScroll, { passive: true }))
 onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 
 const features = [
@@ -145,9 +151,9 @@ const stats = [
     <!-- Hero Section -->
     <section class="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900">
       <div class="absolute inset-0 opacity-10">
-        <div class="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
-        <div class="absolute bottom-20 right-20 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-400 rounded-full blur-3xl"></div>
+        <div class="parallax-float absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl" data-speed="0.15"></div>
+        <div class="parallax-float absolute bottom-20 right-20 w-96 h-96 bg-white rounded-full blur-3xl" data-speed="-0.1"></div>
+        <div class="parallax-float absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-400 rounded-full blur-3xl" data-speed="0.05"></div>
       </div>
       <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40"></div>
 
@@ -242,8 +248,8 @@ const stats = [
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="py-24 bg-white dark:bg-gray-900 relative">
+    <!-- Features Section — pulled up to overlap hero wave -->
+    <section class="relative z-10 -mt-32 pt-16 pb-24 bg-white dark:bg-gray-900 rounded-t-[3rem] shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.1)] dark:shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.3)]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-16">
           <span class="section-subtitle text-primary-600 dark:text-primary-400 font-semibold text-sm uppercase tracking-wider">Features</span>
@@ -262,8 +268,8 @@ const stats = [
       </div>
     </section>
 
-    <!-- Featured Courses Section -->
-    <section class="py-24 bg-gray-50 dark:bg-gray-800">
+    <!-- Featured Courses Section — pulled up into features -->
+    <section class="relative z-20 -mt-24 pt-20 pb-24 bg-gray-50 dark:bg-gray-800/95 rounded-t-[3rem] shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.08)] dark:shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.3)]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-16">
           <span class="section-subtitle text-primary-600 dark:text-primary-400 font-semibold text-sm uppercase tracking-wider">Courses</span>
@@ -329,11 +335,11 @@ const stats = [
       </div>
     </section>
 
-    <!-- Stats Section -->
-    <section class="relative bg-gradient-to-r from-primary-600 to-primary-800 py-16 overflow-hidden">
+    <!-- Stats Section — overlapping courses -->
+    <section class="relative z-30 -mt-16 bg-gradient-to-r from-primary-600 to-primary-800 py-20 overflow-hidden rounded-t-[3rem] shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.2)]">
       <div class="absolute inset-0 opacity-10">
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+        <div class="parallax-float absolute -top-24 -left-24 w-96 h-96 bg-white rounded-full blur-3xl" data-speed="-0.08"></div>
+        <div class="parallax-float absolute -bottom-24 -right-24 w-96 h-96 bg-white rounded-full blur-3xl" data-speed="0.12"></div>
       </div>
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
@@ -345,8 +351,8 @@ const stats = [
       </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section class="py-24 bg-white dark:bg-gray-900">
+    <!-- Testimonials Section — pulled up over stats -->
+    <section class="relative z-40 -mt-24 pt-24 pb-24 bg-white dark:bg-gray-900 rounded-t-[3rem] shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.1)] dark:shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.3)]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-16">
           <span class="section-subtitle text-primary-600 dark:text-primary-400 font-semibold text-sm uppercase tracking-wider">Testimonials</span>
@@ -376,11 +382,11 @@ const stats = [
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="relative py-24 bg-gradient-to-r from-primary-600 via-primary-700 to-primary-800 overflow-hidden">
+    <!-- CTA Section — pulled up over testimonials -->
+    <section class="relative z-50 -mt-24 py-28 bg-gradient-to-r from-primary-600 via-primary-700 to-primary-800 overflow-hidden rounded-t-[3rem] shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.2)]">
       <div class="absolute inset-0">
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary-400 rounded-full blur-3xl opacity-20"></div>
-        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-primary-300 rounded-full blur-3xl opacity-20"></div>
+        <div class="parallax-float absolute top-0 left-1/4 w-96 h-96 bg-primary-400 rounded-full blur-3xl opacity-30" data-speed="-0.1"></div>
+        <div class="parallax-float absolute bottom-0 right-1/4 w-96 h-96 bg-primary-300 rounded-full blur-3xl opacity-30" data-speed="0.15"></div>
       </div>
       <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-6">Ready to Start Learning?</h2>
